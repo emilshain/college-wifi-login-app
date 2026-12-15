@@ -9,3 +9,5 @@ captures/
 .externalNativeBuild/
 .cxx/
 build-out.log
+keystore.properties
+release.keystore
