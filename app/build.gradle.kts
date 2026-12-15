@@ -26,15 +26,6 @@ android {
         }
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            if (keystorePropsFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
-            }
-        }
-    }
-
     defaultConfig {
         applicationId = "io.github.emilshain.collegewifi"
         minSdk = 26
@@ -43,8 +34,32 @@ android {
         versionName = "1.0"
     }
 
+    buildTypes {
+        debug {
+            // On the emulator, 10.0.2.2 is the host machine. The debug probe is
+            // served by the mock portal so the "offline" branch can be tested.
+            buildConfigField(
+                "String",
+                "PROBE_URL",
+                "\"http://10.0.2.2:8090/generate_204\"",
+            )
+        }
+        release {
+            buildConfigField(
+                "String",
+                "PROBE_URL",
+                "\"http://connectivitycheck.gstatic.com/generate_204\"",
+            )
+            isMinifyEnabled = false
+            if (keystorePropsFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
+
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     compileOptions {

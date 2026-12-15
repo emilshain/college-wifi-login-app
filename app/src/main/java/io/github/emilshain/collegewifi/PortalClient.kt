@@ -6,7 +6,7 @@ import java.net.URL
 import java.net.URLEncoder
 
 object PortalClient {
-    private const val PROBE_URL = "http://connectivitycheck.gstatic.com/generate_204"
+    private const val PROBE_URL = BuildConfig.PROBE_URL
 
     data class Result(val ok: Boolean, val message: String)
 

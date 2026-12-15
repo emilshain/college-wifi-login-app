@@ -11,3 +11,4 @@ captures/
 build-out.log
 keystore.properties
 release.keystore
+testing/mock_portal.log

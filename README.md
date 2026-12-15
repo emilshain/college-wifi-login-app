@@ -32,6 +32,17 @@ The APK is written to `app\build\outputs\apk\debug\app-debug.apk`.
 4. Allow notifications (needed for the ongoing status notification) and disable battery optimization for the app if your phone offers that option for it.
 5. Connect to the college Wi-Fi. The app checks the portal and logs you in within a few seconds. You can tap **Test login now** to check immediately.
 
+## Testing on an emulator (sandbox)
+Debug builds point the "are we online?" probe at `http://10.0.2.2:8090/generate_204` (the host machine from inside the emulator) and allow cleartext to `10.0.2.2`, so the whole login flow can be tested against a mock portal without touching the real college network.
+
+1. Create an API 30 emulator (e.g. Pixel 3a, `system-images;android-30;google_apis;x86_64`) and start it.
+2. On the host, run `python testing/mock_portal.py`. It answers the probe with 503 ("offline"), the portal page with 200, and `/login.xml` with `<status>LIVE</status>` if the form fields are valid. Requests are logged to `testing/mock_portal.log`.
+3. Build and install the debug APK: `gradlew.bat installDebug`.
+4. In the app, set Portal address to `http://10.0.2.2:8090`, enter any test username/password, Save, then Test login now.
+5. Turn on Auto-login and toggle airplane mode (or reboot the emulator) to check the background re-login.
+
+Release builds probe the real `connectivitycheck.gstatic.com` endpoint and only allow plain HTTP to `172.16.16.16`.
+
 ## Security
 - The portal address `172.16.16.16` is not unique to your college. A malicious network could use it and capture the password. The app only logs in when the portal responds and normal internet is unavailable, but only enable it on networks you trust.
 - The app has no analytics, ads, or internet access beyond the portal check and login.
