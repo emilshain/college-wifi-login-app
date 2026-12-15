@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Captive portals are served over plain HTTP on the local network. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">172.16.16.16</domain>
+    </domain-config>
+</network-security-config>
