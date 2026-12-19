@@ -27,12 +27,7 @@
 
         <service
             android:name=".LoginService"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Auto-login to a campus captive portal" />
-        </service>
+            android:exported="false" />
 
         <receiver
             android:name=".BootReceiver"

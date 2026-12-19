@@ -22,6 +22,8 @@ android {
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
+                enableV1Signing = true
+                enableV2Signing = true
             }
         }
     }
@@ -32,24 +34,17 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField(
+            "String",
+            "PROBE_URL",
+            "\"https://connectivitycheck.gstatic.com/generate_204\"",
+        )
     }
 
     buildTypes {
         debug {
-            // On the emulator, 10.0.2.2 is the host machine. The debug probe is
-            // served by the mock portal so the "offline" branch can be tested.
-            buildConfigField(
-                "String",
-                "PROBE_URL",
-                "\"http://10.0.2.2:8090/generate_204\"",
-            )
         }
         release {
-            buildConfigField(
-                "String",
-                "PROBE_URL",
-                "\"http://connectivitycheck.gstatic.com/generate_204\"",
-            )
             isMinifyEnabled = false
             if (keystorePropsFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
