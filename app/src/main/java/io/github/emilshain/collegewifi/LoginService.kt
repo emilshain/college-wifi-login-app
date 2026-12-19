@@ -59,7 +59,6 @@ class LoginService : Service() {
     private fun handleNetwork(network: Network, reason: String) {
         val caps = cm.getNetworkCapabilities(network) ?: return
         if (!caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) return
-
         if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) &&
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
         ) {
