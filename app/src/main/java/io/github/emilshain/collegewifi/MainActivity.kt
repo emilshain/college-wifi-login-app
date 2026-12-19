@@ -32,7 +32,6 @@ class MainActivity : ComponentActivity() {
         if (prefs.enabled) {
             LoginService.start(this, check = true)
             LoginWorker.ensurePeriodic(this)
-            LoginWorker.enqueueConnectedWork(this)
         }
 
         val notifPermission = registerForActivityResult(

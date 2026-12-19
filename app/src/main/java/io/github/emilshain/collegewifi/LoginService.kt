@@ -102,7 +102,6 @@ class LoginService : Service() {
         }
 
         LoginWorker.ensurePeriodic(this)
-        LoginWorker.enqueueConnectedWork(this)
     }
 
     private fun stopAttempts() {

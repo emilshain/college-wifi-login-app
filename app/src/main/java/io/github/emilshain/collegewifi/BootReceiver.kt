@@ -9,7 +9,6 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         if (!Prefs(context).enabled) return
         LoginWorker.ensurePeriodic(context)
-        LoginWorker.enqueueConnectedWork(context)
         try {
             LoginService.start(context)
         } catch (_: IllegalStateException) {

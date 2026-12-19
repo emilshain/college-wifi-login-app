@@ -3,11 +3,7 @@ package io.github.emilshain.collegewifi
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ExistingWorkPolicy
-import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.Worker
 import androidx.work.WorkerParameters
@@ -20,7 +16,6 @@ import java.util.concurrent.TimeUnit
 class LoginWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) {
     override fun doWork(): Result {
         runIfNeeded(applicationContext, force = true)
-        enqueueConnectedWork(applicationContext)
         return Result.success()
     }
 
@@ -50,20 +45,6 @@ class LoginWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params) 
                 "college-wifi-backup",
                 ExistingPeriodicWorkPolicy.KEEP,
                 PeriodicWorkRequestBuilder<LoginWorker>(15, TimeUnit.MINUTES).build(),
-            )
-        }
-
-        fun enqueueConnectedWork(ctx: Context) {
-            val constraints = Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build()
-            val req = OneTimeWorkRequestBuilder<LoginWorker>()
-                .setConstraints(constraints)
-                .build()
-            WorkManager.getInstance(ctx).enqueueUniqueWork(
-                "college-wifi-connected",
-                ExistingWorkPolicy.KEEP,
-                req,
             )
         }
     }
