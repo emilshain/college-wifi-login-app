@@ -152,8 +152,9 @@ private fun Screen(prefs: Prefs, onRequestNotifications: () -> Unit) {
         if (accounts.isEmpty()) {
             Text("No account saved yet.", style = MaterialTheme.typography.bodySmall)
         }
-        val visibleAccounts = if (showAllAccounts) accounts else accounts.take(3)
-        visibleAccounts.forEachIndexed { i, acc ->
+        val visibleIndices = if (showAllAccounts) accounts.indices.toList() else accounts.indices.take(3)
+        visibleIndices.forEach { i ->
+            val acc = accounts[i]
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
